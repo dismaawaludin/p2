@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https://ui-avatars.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; connect-src 'self' https://cdn.tailwindcss.com; upgrade-insecure-requests">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+    <title>Disma Awaludin - Resume & Portofolio Interactive</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1A2530',
+                        gold: '#D4AF37',
+                        goldHover: '#B89628',
+                        darkNavy: '#0F171E',
+                        softGray: '#F4F6F9'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-darkNavy text-slate-200 antialiased min-h-screen flex flex-col justify-between selection:bg-gold selection:text-navy overflow-x-clip">
+
+    <!-- Global Constellation Canvas -->
+    <canvas id="constellation-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Global Ambient Parallax Orbs -->
+    <div data-parallax-speed="0.18" class="parallax-el fixed top-1/4 -left-32 w-96 h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none z-0"></div>
+    <div data-parallax-speed="-0.15" class="parallax-el fixed bottom-1/4 -right-32 w-[28rem] h-[28rem] bg-blue-500/5 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+    <!-- HEADER & NAVBAR -->
+    <header class="sticky top-0 z-50 glass-card border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#hero" class="text-xl font-bold text-white tracking-wider flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg gold-gradient flex items-center justify-center text-navy font-black">DA</span>
+                    <span>DISMA<span class="text-gold">.</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-7">
+                    <a href="#hero" class="nav-link text-gray-300 hover:text-gold transition-colors py-2 text-sm font-medium">Beranda</a>
+                    <a href="#eksperimen" class="nav-link text-gray-300 hover:text-gold transition-colors py-2 text-sm font-medium">Eksperimen</a>
+                    <a href="#biodata" class="nav-link text-gray-300 hover:text-gold transition-colors py-2 text-sm font-medium">Data Pribadi</a>
+                    <a href="#pendidikan" class="nav-link text-gray-300 hover:text-gold transition-colors py-2 text-sm font-medium">Pendidikan</a>
+                    <a href="#keterampilan" class="nav-link text-gray-300 hover:text-gold transition-colors py-2 text-sm font-medium">Keterampilan</a>
+                    <a href="#sertifikat" class="nav-link text-gray-300 hover:text-gold transition-colors py-2 text-sm font-medium">Sertifikat</a>
+                    <a href="#kontak" class="nav-link text-gray-300 hover:text-gold transition-colors py-2 text-sm font-medium">Kontak</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="https://wa.me/6283136156310" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-bold text-navy gold-gradient rounded-full hover:opacity-90 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fab font-bold fa-whatsapp text-sm"></i> Hubungi Saya
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none p-2" aria-label="Buka menu" aria-controls="mobile-menu" aria-expanded="false">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#hero" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-gold hover:bg-slate-800">Beranda</a>
+            <a href="#eksperimen" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-gold hover:bg-slate-800">Eksperimen</a>
+            <a href="#biodata" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-gold hover:bg-slate-800">Data Pribadi</a>
+            <a href="#pendidikan" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-gold hover:bg-slate-800">Pendidikan</a>
+            <a href="#keterampilan" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-gold hover:bg-slate-800">Keterampilan</a>
+            <a href="#sertifikat" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-gold hover:bg-slate-800">Sertifikat</a>
+            <a href="#kontak" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-gold hover:bg-slate-800">Kontak</a>
+            <a href="https://wa.me/6283136156310" target="_blank" rel="noopener noreferrer" class="block w-full text-center mt-3 px-4 py-2 text-xs font-bold text-navy gold-gradient rounded-lg">
+                <i class="fab fa-whatsapp text-sm mr-1"></i> WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (PARALLAX MULTI-LAYER) -->
+    <section id="hero" class="relative py-12 md:py-20 overflow-hidden z-10">
+        <!-- Accent circles in background -->
+        <div data-parallax-speed="0.28" class="parallax-el absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Foto Profil Card -->
+                    <div data-parallax-speed="-0.06" class="parallax-el lg:col-span-4 flex flex-col items-center">
+                        <div class="relative group">
+                            <div class="absolute -inset-1 gold-gradient rounded-2xl blur opacity-30 group-hover:opacity-75 transition duration-500"></div>
+                            <div class="relative w-48 h-60 sm:w-56 sm:h-72 rounded-2xl overflow-hidden border-2 border-gold/50 bg-navy shadow-2xl flex items-center justify-center">
+                                <img id="profile-photo" src="disma.jpg" alt="Disma Awaludin" class="w-full h-full object-cover transition transform duration-500 group-hover:scale-105">
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="text-xs text-slate-400 uppercase tracking-widest font-semibold">Sedang Menempuh Pendidikan</span>
+                        </div>
+                    </div>
+
+                    <!-- Detail Singkat Hero -->
+                    <div data-parallax-speed="0.04" class="parallax-el lg:col-span-8 text-center lg:text-left space-y-4">
+                        <div class="inline-block px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-wider mb-1">
+                            Biodata & Portofolio Digital
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                            Halo, Saya <span class="text-transparent bg-clip-text gold-gradient">Disma Awaludin</span>
+                        </h1>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Pribadi yang berdedikasi, adaptif, dan siap berkontribusi secara profesional. Memiliki latar belakang pendidikan formal yang kuat serta kemampuan terampil di bidang Administrasi Office dan Desain Grafis Dasar.
+                        </p>
+
+                        <!-- Quick Contact Links -->
+                        <div class="pt-2 flex flex-wrap gap-4 justify-center lg:justify-start">
+                            <a href="tel:083136156310" class="flex items-center gap-2 px-4 py-2.5 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 transition">
+                                <i class="fas fa-phone text-gold"></i>
+                                <span>083136156310</span>
+                            </a>
+                            <a href="mailto:dismaawaludin24@gmail.com" class="flex items-center gap-2 px-4 py-2.5 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 transition">
+                                <i class="fas fa-envelope text-gold"></i>
+                                <span>dismaawaludin24@gmail.com</span>
+                            </a>
+                        </div>
+
+                        <!-- CTA Buttons -->
+                        <div class="pt-4 flex flex-wrap gap-3 justify-center lg:justify-start">
+                            <a href="#eksperimen" class="px-6 py-3 rounded-xl gold-gradient text-navy font-bold text-sm shadow-lg hover:shadow-gold/20 transition transform hover:-translate-y-0.5">
+                                <i class="fas fa-flask mr-2"></i> Lihat Eksperimen
+                            </a>
+                            <a href="#biodata" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition">
+                                <i class="fas fa-user-circle mr-2 text-gold"></i> Detail Biodata
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EKSPERIMEN WEB SECTION (PINNED SECTION + HORIZONTAL SCROLL) -->
+    <section id="eksperimen" class="relative z-10 h-[260vh]">
+        <!-- Sticky / Pinned Viewport -->
+        <div class="sticky top-16 h-[calc(100vh-4rem)] flex flex-col justify-center overflow-hidden">
+            
+            <!-- Header Section -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-wider mb-2">
+                            Lab & Sandbox
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-white">Eksperimen Website</h2>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-slate-400">
+                        <span>Scroll ke bawah untuk menggeser</span>
+                        <div class="w-24 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="horizontal-progress" class="h-full gold-gradient w-0 transition-all duration-75"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horizontal Track Container -->
+            <div class="w-full pl-4 sm:pl-6 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))]">
+                <div id="horizontal-track" class="flex gap-6 w-max will-change-transform pr-12">
+                    
+                    <!-- Kartu Eksperimen 1 -->
+                    <a href="https://contoh-link-eksperimen-1.com" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 sm:p-8 w-[82vw] sm:w-[380px] md:w-[420px] shrink-0 flex flex-col justify-between group border border-slate-800 hover:border-gold/50 transition duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-gold/10 text-gold flex items-center justify-center text-xl">
+                                    <i class="fas fa-flask"></i>
+                                </div>
+                                <span class="text-xs text-slate-400 group-hover:text-gold transition flex items-center gap-1.5">
+                                    Buka Website <i class="fas fa-external-link-alt text-[10px]"></i>
+                                </span>
+                            </div>
+                            <span class="text-[11px] font-mono text-gold uppercase tracking-wider">01 / Eksperimen</span>
+                            <h3 class="text-xl font-bold text-white group-hover:text-gold transition mt-1 mb-3">Nama Proyek Eksperimen 1</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                                Deskripsi singkat mengenai fungsi website eksperimen ini atau teknologi antarmuka yang diuji coba.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/80">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">HTML/CSS</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">JavaScript</span>
+                        </div>
+                    </a>
+
+                    <!-- Kartu Eksperimen 2 -->
+                    <a href="https://contoh-link-eksperimen-2.com" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 sm:p-8 w-[82vw] sm:w-[380px] md:w-[420px] shrink-0 flex flex-col justify-between group border border-slate-800 hover:border-gold/50 transition duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <span class="text-xs text-slate-400 group-hover:text-gold transition flex items-center gap-1.5">
+                                    Buka Website <i class="fas fa-external-link-alt text-[10px]"></i>
+                                </span>
+                            </div>
+                            <span class="text-[11px] font-mono text-blue-400 uppercase tracking-wider">02 / Sistem & IoT</span>
+                            <h3 class="text-xl font-bold text-white group-hover:text-gold transition mt-1 mb-3">Simulasi IoT / Sistem</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                                Eksperimen antarmuka web untuk memantau sensor atau simulasi logika arsitektur perangkat keras.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/80">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Tailwind</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">IoT Web</span>
+                        </div>
+                    </a>
+
+                    <!-- Kartu Eksperimen 3 -->
+                    <a href="https://contoh-link-eksperimen-3.com" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 sm:p-8 w-[82vw] sm:w-[380px] md:w-[420px] shrink-0 flex flex-col justify-between group border border-slate-800 hover:border-gold/50 transition duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <span class="text-xs text-slate-400 group-hover:text-gold transition flex items-center gap-1.5">
+                                    Buka Website <i class="fas fa-external-link-alt text-[10px]"></i>
+                                </span>
+                            </div>
+                            <span class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider">03 / Web Tools</span>
+                            <h3 class="text-xl font-bold text-white group-hover:text-gold transition mt-1 mb-3">Mini Web App / Tools</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                                Alat bantu berbasis web sederhana yang dibangun untuk eksplorasi interaksi dan desain UI/UX.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/80">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">UI/UX</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Web App</span>
+                        </div>
+                    </a>
+
+                    <!-- Kartu Eksperimen 4 -->
+                    <a href="https://contoh-link-eksperimen-4.com" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 sm:p-8 w-[82vw] sm:w-[380px] md:w-[420px] shrink-0 flex flex-col justify-between group border border-slate-800 hover:border-gold/50 transition duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl">
+                                    <i class="fas fa-wand-magic-sparkles"></i>
+                                </div>
+                                <span class="text-xs text-slate-400 group-hover:text-gold transition flex items-center gap-1.5">
+                                    Buka Website <i class="fas fa-external-link-alt text-[10px]"></i>
+                                </span>
+                            </div>
+                            <span class="text-[11px] font-mono text-purple-400 uppercase tracking-wider">04 / AI & Kreatif</span>
+                            <h3 class="text-xl font-bold text-white group-hover:text-gold transition mt-1 mb-3">Eksperimen AI & Canvas</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                                Uji coba integrasi prompt, visualisasi partikel interaktif, dan animasi berbasis browser.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/80">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Canvas API</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Gemini AI</span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT TAB / INTERACTIVE DATA SECTION (PARALLAX DEPTH) -->
+    <section id="biodata" class="py-16 bg-navy/40 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Informasi Profil</h2>
+                <p class="text-slate-400 text-sm">Rincian data pribadi lengkap dan latar belakang profil resmi.</p>
+            </div>
+
+            <!-- Tab Switcher for Mobile & Desktop -->
+            <div class="reveal-on-scroll flex justify-center mb-8">
+                <div class="inline-flex p-1.5 rounded-2xl bg-slate-900 border border-slate-800 gap-1 sm:gap-2">
+                    <button type="button" data-tab="pribadi" id="tab-pribadi" class="tab-btn active px-4 py-2 sm:px-6 sm:py-2.5 rounded-xl text-xs sm:text-sm font-medium transition duration-200 flex items-center gap-2">
+                        <i class="fas fa-id-card"></i> <span>Data Pribadi</span>
+                    </button>
+                    <button type="button" data-tab="ringkasan" id="tab-ringkasan" class="tab-btn px-4 py-2 sm:px-6 sm:py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition duration-200 flex items-center gap-2">
+                        <i class="fas fa-list-check"></i> <span>Informasi Kontak</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content 1: Data Pribadi -->
+            <div id="content-pribadi" class="tab-content transition-all duration-300">
+                <div class="glass-card rounded-2xl p-6 sm:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <div data-section-parallax="-12" class="section-parallax flex items-start gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-800">
+                            <div class="p-3 bg-gold/10 text-gold rounded-lg">
+                                <i class="fas fa-user text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block font-medium uppercase tracking-wider">Nama Lengkap</span>
+                                <span class="text-base sm:text-lg font-semibold text-white">Disma Awaludin</span>
+                            </div>
+                        </div>
+
+                        <div data-section-parallax="12" class="section-parallax flex items-start gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-800">
+                            <div class="p-3 bg-gold/10 text-gold rounded-lg">
+                                <i class="fas fa-calendar-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block font-medium uppercase tracking-wider">Tanggal Lahir</span>
+                                <span class="text-base sm:text-lg font-semibold text-white">7 Desember 2004</span>
+                            </div>
+                        </div>
+
+                        <div data-section-parallax="-12" class="section-parallax flex items-start gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-800">
+                            <div class="p-3 bg-gold/10 text-gold rounded-lg">
+                                <i class="fas fa-venus-mars text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block font-medium uppercase tracking-wider">Jenis Kelamin</span>
+                                <span class="text-base sm:text-lg font-semibold text-white">Laki-laki</span>
+                            </div>
+                        </div>
+
+                        <div data-section-parallax="12" class="section-parallax flex items-start gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-800">
+                            <div class="p-3 bg-gold/10 text-gold rounded-lg">
+                                <i class="fas fa-heart text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block font-medium uppercase tracking-wider">Status Pernikahan</span>
+                                <span class="text-base sm:text-lg font-semibold text-white">Belum Menikah</span>
+                            </div>
+                        </div>
+
+                        <div data-section-parallax="-12" class="section-parallax flex items-start gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-800">
+                            <div class="p-3 bg-gold/10 text-gold rounded-lg">
+                                <i class="fas fa-flag text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block font-medium uppercase tracking-wider">Kewarganegaraan</span>
+                                <span class="text-base sm:text-lg font-semibold text-white">Indonesia</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Full Width Address Box -->
+                    <div class="mt-6 p-4 rounded-xl bg-slate-800/40 border border-slate-800 flex items-start gap-4">
+                        <div class="p-3 bg-gold/10 text-gold rounded-lg">
+                            <i class="fas fa-map-marker-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block font-medium uppercase tracking-wider">Alamat Lengkap</span>
+                            <span class="text-base font-semibold text-white leading-relaxed">
+                                Kp. Garung Lebak, Ds. Pasirgombong, Kec. Bayah, Kab. Lebak, Prov. Banten
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 2: Ringkasan Kontak -->
+            <div id="content-ringkasan" class="tab-content hidden transition-all duration-300">
+                <div class="glass-card rounded-2xl p-6 sm:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-6 bg-slate-800/40 rounded-xl border border-slate-800 text-center space-y-3">
+                            <div class="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto text-xl">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white">Nomor Telepon / WA</h3>
+                            <p class="text-slate-300 font-mono text-lg">083136156310</p>
+                            <button type="button" data-copy="083136156310" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-semibold text-gold transition">
+                                <i class="far fa-copy mr-1"></i> Salin Nomor
+                            </button>
+                        </div>
+
+                        <div class="p-6 bg-slate-800/40 rounded-xl border border-slate-800 text-center space-y-3">
+                            <div class="w-12 h-12 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center mx-auto text-xl">
+                                <i class="far fa-envelope"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white">Alamat Email</h3>
+                            <p class="text-slate-300 font-mono text-sm sm:text-base">dismaawaludin24@gmail.com</p>
+                            <button type="button" data-copy="dismaawaludin24@gmail.com" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-semibold text-gold transition">
+                                <i class="far fa-copy mr-1"></i> Salin Email
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PENDIDIKAN SECTION (PINNED STICKY STACKING CARDS) -->
+    <section id="pendidikan" class="py-16 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Pendidikan</h2>
+                <p class="text-slate-400 text-sm">Latar belakang akademik dan riwayat jenjang pendidikan formal yang ditempuh.</p>
+            </div>
+
+            <!-- Timeline Structure with Sticky Stacking -->
+            <div class="relative max-w-3xl mx-auto">
+                <!-- Timeline Vertical Line -->
+                <div class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-slate-800 -translate-x-1/2"></div>
+
+                <div class="space-y-10 pb-8">
+                    
+                    <!-- Item 1: Universitas Pamulang (Pinned Level 1) -->
+                    <div class="sticky top-24 z-10 relative flex flex-col sm:flex-row items-start sm:items-center group">
+                        <div class="flex items-center sm:w-1/2 sm:justify-end sm:pr-8 pl-10 sm:pl-0">
+                            <div class="glass-card bg-navy/95 p-5 rounded-2xl w-full text-left sm:text-right border-l-4 sm:border-l-0 sm:border-r-4 border-gold relative overflow-hidden shadow-2xl">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[11px] font-semibold mb-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    <span>Sedang Ditempuh</span>
+                                </div>
+                                <span class="text-xs font-bold text-gold uppercase tracking-wider block">Perguruan Tinggi</span>
+                                <h3 class="text-lg font-bold text-white mt-0.5">Universitas Pamulang</h3>
+                                <p class="text-slate-300 text-xs font-medium mt-1">S1 Sistem Komputer</p>
+                                <p class="text-slate-400 text-[11px] mt-1 leading-relaxed">Fokus pada arsitektur perangkat keras, IoT (Internet of Things), serta pemrograman sistem.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-9 h-9 rounded-full gold-gradient flex items-center justify-center text-navy font-bold text-sm shadow-lg z-10">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="sm:w-1/2"></div>
+                    </div>
+
+                    <!-- Item 2: MAN 2 Lebak (Pinned Level 2) -->
+                    <div class="sticky top-32 z-20 relative flex flex-col sm:flex-row items-start sm:items-center group">
+                        <div class="sm:w-1/2"></div>
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-slate-800 border-2 border-gold flex items-center justify-center text-gold text-xs shadow-lg z-10">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="flex items-center sm:w-1/2 sm:pl-8 pl-10">
+                            <div class="glass-card bg-navy/95 p-5 rounded-2xl w-full border-l-4 border-gold shadow-2xl">
+                                <span class="text-xs font-bold text-gold uppercase tracking-wider">Tingkat Menengah Atas</span>
+                                <h3 class="text-lg font-bold text-white mt-1">MAN 2 Lebak</h3>
+                                <p class="text-slate-400 text-xs mt-1">Madrasah Aliyah Negeri 2 Lebak</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: MTs MA Cikotok (Pinned Level 3) -->
+                    <div class="sticky top-40 z-30 relative flex flex-col sm:flex-row items-start sm:items-center group">
+                        <div class="flex items-center sm:w-1/2 sm:justify-end sm:pr-8 pl-10 sm:pl-0">
+                            <div class="glass-card bg-navy/95 p-5 rounded-2xl w-full text-left sm:text-right border-l-4 sm:border-l-0 sm:border-r-4 border-gold shadow-2xl">
+                                <span class="text-xs font-bold text-gold uppercase tracking-wider">Tingkat Menengah Pertama</span>
+                                <h3 class="text-lg font-bold text-white mt-1">MTs MA Cikotok</h3>
+                                <p class="text-slate-400 text-xs mt-1">Madrasah Tsanawiyah Cikotok</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-slate-800 border-2 border-gold flex items-center justify-center text-gold text-xs shadow-lg z-10">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="sm:w-1/2"></div>
+                    </div>
+
+                    <!-- Item 4: SDN 2 Pasirgombong (Pinned Level 4) -->
+                    <div class="sticky top-48 z-40 relative flex flex-col sm:flex-row items-start sm:items-center group">
+                        <div class="sm:w-1/2"></div>
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-slate-800 border-2 border-gold flex items-center justify-center text-gold text-xs shadow-lg z-10">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="flex items-center sm:w-1/2 sm:pl-8 pl-10">
+                            <div class="glass-card bg-navy/95 p-5 rounded-2xl w-full border-l-4 border-gold shadow-2xl">
+                                <span class="text-xs font-bold text-gold uppercase tracking-wider">Tingkat Dasar</span>
+                                <h3 class="text-lg font-bold text-white mt-1">SDN 2 Pasirgombong</h3>
+                                <p class="text-slate-400 text-xs mt-1">Sekolah Dasar Negeri 2 Pasirgombong</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KETERAMPILAN SECTION (PARALLAX DUAL COLUMN) -->
+    <section id="keterampilan" class="py-16 bg-navy/40 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Keterampilan</h2>
+                <p class="text-slate-400 text-sm">Keahlian teknis dan perangkat lunak yang dikuasai.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Skill Card 1: MS Office -->
+                <div data-section-parallax="-16" class="section-parallax glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="p-3 bg-blue-500/10 text-blue-400 rounded-xl text-2xl">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Microsoft Office</h3>
+                            <p class="text-xs text-slate-400">Word, Excel, PowerPoint</p>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        Terampil mengoperasikan aplikasi administrasi perkantoran untuk pengolahan dokumen (Word), pengolahan data & kalkulasi tabel (Excel), serta pembuatan presentasi interaktif (PowerPoint).
+                    </p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300">Microsoft Word</span>
+                                <span class="text-gold font-bold">88%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full gold-gradient rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300">Microsoft Excel</span>
+                                <span class="text-gold font-bold">80%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full gold-gradient rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300">Microsoft PowerPoint</span>
+                                <span class="text-gold font-bold">85%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full gold-gradient rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Card 2: CorelDRAW -->
+                <div data-section-parallax="16" class="section-parallax glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl text-2xl">
+                            <i class="fas fa-vector-square"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Desain Grafis</h3>
+                            <p class="text-xs text-slate-400">CorelDRAW</p>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        Mampu membuat dan merancang desain grafis berbasis vektor seperti spanduk, brosur, ilustrasi dasar, serta tata letak dokumen cetak maupun digital menggunakan CorelDRAW.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300">CorelDRAW Vector Design</span>
+                                <span class="text-gold font-bold">82%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full gold-gradient rounded-full" style="width: 82%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300">Layout & Typography</span>
+                                <span class="text-gold font-bold">78%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full gold-gradient rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SERTIFIKAT SECTION (PARALLAX + REVEAL) -->
+    <section id="sertifikat" class="py-16 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Sertifikat & Lisensi</h2>
+                <p class="text-slate-400 text-sm">Dokumen dan bukti kualifikasi kompetensi profesional.</p>
+            </div>
+
+            <!-- Certificate Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                
+                <!-- Sertifikat 1 -->
+                <div data-section-parallax="-14" class="section-parallax glass-card rounded-2xl overflow-hidden group border border-slate-800 hover:border-gold/50 transition duration-300">
+                    <div class="relative h-56 overflow-hidden bg-slate-900 certificate-img-wrapper">
+                        <img src="sertifikat-gemini-1.jpg" alt="Siswa Tersertifikasi Gemini Universitas" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                            <button type="button" class="btn-preview-cert px-4 py-2 bg-gold text-navy font-bold rounded-lg text-xs flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition duration-300" data-img="sertifikat-gemini-1.jpg" data-title="Siswa Tersertifikasi Gemini Universitas">
+                                <i class="fas fa-search-plus"></i> Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs font-bold text-gold uppercase tracking-wider block mb-1">Google for Education</span>
+                        <h3 class="text-base font-bold text-white mb-2 line-clamp-1">Siswa Tersertifikasi Gemini Universitas</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-4 line-clamp-2">
+                            Kompetensi dan keterampilan dasar penggunaan AI Google (Gemini) di lingkungan pendidikan tinggi.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-800">
+                            <span><i class="far fa-calendar-alt text-gold mr-1"></i> 25 Sep 2026</span>
+                            <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono text-[10px]">Berlaku s.d. Sep 2029</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sertifikat 2 -->
+                <div data-section-parallax="14" class="section-parallax glass-card rounded-2xl overflow-hidden group border border-slate-800 hover:border-gold/50 transition duration-300">
+                    <div class="relative h-56 overflow-hidden bg-slate-900 certificate-img-wrapper">
+                        <img src="sertifikat-gemini-2.jpg" alt="Gemini Academy for Higher Education" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                            <button type="button" class="btn-preview-cert px-4 py-2 bg-gold text-navy font-bold rounded-lg text-xs flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition duration-300" data-img="sertifikat-gemini-2.jpg" data-title="Gemini Academy for Higher Education Training & Certification (24 JP)">
+                                <i class="fas fa-search-plus"></i> Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs font-bold text-gold uppercase tracking-wider block mb-1">Google for Education & Paideia</span>
+                        <h3 class="text-base font-bold text-white mb-2 line-clamp-1">Gemini Academy for Higher Education</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-4 line-clamp-2">
+                            Pelatihan 24 JP mencakup Deep Research, Vibe Coding, NotebookLM, Gemini Live, Veo 3, dan Image Generator.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-800">
+                            <span><i class="far fa-calendar-alt text-gold mr-1"></i> 25 Sep 2026</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">ID: GGLM26091741</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK SECTION -->
+    <section id="kontak" class="py-16 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal-on-scroll glass-card rounded-3xl p-6 sm:p-10 border border-gold/30">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Hubungi Saya</h2>
+                            <p class="text-slate-400 text-sm mt-2">Tertarik berkonsultasi atau merekrut? Jangan ragu untuk menghubungi melalui informasi di bawah ini.</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <a href="https://wa.me/6283136156310" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl bg-slate-800/60 hover:bg-slate-700/60 transition group border border-slate-700">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block">WhatsApp</span>
+                                    <span class="text-sm font-semibold text-white">083136156310</span>
+                                </div>
+                            </a>
+
+                            <a href="mailto:dismaawaludin24@gmail.com" class="flex items-center gap-4 p-4 rounded-xl bg-slate-800/60 hover:bg-slate-700/60 transition group border border-slate-700">
+                                <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                                    <i class="far fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block">Email</span>
+                                    <span class="text-sm font-semibold text-white">dismaawaludin24@gmail.com</span>
+                                </div>
+                            </a>
+
+                            <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-800/60 border border-slate-700">
+                                <div class="w-10 h-10 rounded-lg bg-gold/10 text-gold flex items-center justify-center text-xl">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block">Lokasi</span>
+                                    <span class="text-xs font-semibold text-white">Bayah, Kab. Lebak, Banten</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Form / Quick Message -->
+                    <div class="lg:col-span-7 bg-slate-900/80 rounded-2xl p-6 border border-slate-800">
+                        <form id="contact-form" class="space-y-4" autocomplete="on" novalidate>
+                            <h3 class="text-lg font-bold text-white mb-2">Kirim Pesan Langsung</h3>
+                            <div>
+                                <label for="sender-name" class="block text-xs font-semibold text-slate-400 mb-1">Nama Anda</label>
+                                <input type="text" id="sender-name" name="name" required maxlength="80" minlength="2" autocomplete="name" placeholder="Masukkan nama..." class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-gold text-sm">
+                            </div>
+
+                            <div>
+                                <label for="sender-message" class="block text-xs font-semibold text-slate-400 mb-1">Pesan</label>
+                                <textarea id="sender-message" name="message" rows="4" required maxlength="800" minlength="5" autocomplete="off" placeholder="Tuliskan pesan atau penawaran kerja Anda..." class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-gold text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-navy font-bold text-sm hover:opacity-90 transition flex items-center justify-center gap-2">
+                                <i class="fas fa-paper-plane"></i> Kirim via WhatsApp
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-6 border-t border-slate-800 bg-navy text-center text-xs text-slate-500 relative z-10">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>&copy; 2026 Disma Awaludin. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-gold text-navy font-bold px-4 py-3 rounded-xl shadow-2xl transition transform translate-y-20 opacity-0 z-50 text-xs flex items-center gap-2">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Pesan tersalin!</span>
+    </div>
+
+    <!-- CERTIFICATE MODAL / LIGHTBOX -->
+    <div id="cert-modal" class="cert-modal" aria-hidden="true" role="dialog">
+        <div class="cert-modal-content relative p-4 sm:p-6 text-center">
+            <button type="button" id="close-cert-modal" class="absolute top-4 right-4 w-9 h-9 bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 rounded-full flex items-center justify-center transition" aria-label="Tutup">
+                <i class="fas fa-times text-base"></i>
+            </button>
+            
+            <h3 id="cert-modal-title" class="text-lg font-bold text-white mb-4 pr-8 line-clamp-1">Preview Sertifikat</h3>
+            
+            <div class="max-h-[75vh] overflow-auto rounded-xl bg-slate-900 border border-slate-800 p-2">
+                <img id="cert-modal-img" src="" alt="Sertifikat" class="w-full h-auto max-h-[70vh] object-contain mx-auto rounded-lg">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+/* Custom animations & interactive styles */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0F171E;
+    color: #E2E8F0;
+}
+
+.gold-gradient {
+    background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #B89628 100%);
+}
+
+.gold-border {
+    border-color: #D4AF37;
+}
+
+.glass-card {
+    background: rgba(26, 37, 48, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.2);
+}
+
+.nav-link.active {
+    color: #D4AF37;
+    border-bottom: 2px solid #D4AF37;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #D4AF37 0%, #B89628 100%);
+    color: #0F171E;
+    font-weight: 600;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0F171E;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2D3748;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #D4AF37;
+}
+
+/* ==========================================
+   CERTIFICATE SECTION STYLES
+   ========================================== */
+.certificate-img-wrapper img {
+    transition: transform 0.5s ease;
+}
+
+.group:hover .certificate-img-wrapper img {
+    transform: scale(1.08);
+}
+
+.cert-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 30, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.cert-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cert-modal-content {
+    background: #1A2530;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 1.5rem;
+    max-width: 900px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.cert-modal.active .cert-modal-content {
+    transform: scale(1);
+}
+
+.line-clamp-1 {
+    display: -webkit-box;
+    line-clamp: 1;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ==========================================
+   INTERACTIVE CONSTELLATION / PARTICLE NETWORK
+   ========================================== */
+#constellation-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+}
+
+/* ==========================================
+   PARALLAX, REVEAL & PINNED HORIZONTAL SCROLL
+   ========================================== */
+.parallax-el,
+.section-parallax,
+#horizontal-track {
+    will-change: transform;
+}
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .parallax-el,
+    .section-parallax {
+        transform: none !important;
+    }
+    .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
